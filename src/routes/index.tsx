@@ -3,7 +3,6 @@ import { useState } from "react";
 import { SESSION2 } from "@/data/session2";
 import { GuestSessionView } from "@/components/session/GuestSessionView";
 import { SESSION3 } from "@/data/session3";
-import { SpeakerOnlySessionView } from "@/components/session/SpeakerOnlySessionView";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -180,7 +179,7 @@ const SESSIONS: Session[] = [
     ],
   },
   { id: SESSION2.id, label: SESSION2.label, title: SESSION2.title, active: true },
-  { id: SESSION3.id, label: SESSION3.label, title: SESSION3.title, heading: SESSION3.heading, badge: SESSION3.badge, active: true },
+  { id: SESSION3.id, label: SESSION3.label, title: SESSION3.title, active: true },
   { id: "s4", label: "Session 4", title: "Guest Speaker", active: false },
 ];
 
@@ -245,7 +244,7 @@ function Index() {
 
         {current.id === SESSION2.id && <GuestSessionView session={SESSION2} />}
 
-        {current.id === SESSION3.id && <SpeakerOnlySessionView session={SESSION3} />}
+        {current.id === SESSION3.id && <GuestSessionView session={SESSION3} />}
 
         {current.summary && <SummaryCards cards={current.summary} />}
 
